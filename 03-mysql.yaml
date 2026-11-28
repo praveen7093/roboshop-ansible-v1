@@ -9,5 +9,5 @@
     - name : start and enable mysql server
       package :
         name: mysql
-        state: start
+        state: started
         enabled: yes
