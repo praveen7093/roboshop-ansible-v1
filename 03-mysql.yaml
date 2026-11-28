@@ -1,6 +1,6 @@
 - name: configuring mysql server
-  hosts:mysql
-  become:yes
+  hosts: mysql
+  become: yes
   tasks:
     - name: install mysql server
       package: 
