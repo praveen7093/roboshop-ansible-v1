@@ -7,7 +7,7 @@
         name: mysql
         state: present
     - name : start and enable mysql server
-      package :
+      service :
         name: mysql
         state: started
         enabled: yes
