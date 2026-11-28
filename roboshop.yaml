@@ -45,7 +45,6 @@
         type: A
       loop: "{{ instances }}"
       when: action == "delete"
-    
     - name : delete ec2 instances
       amazon.aws.ec2_isntance:
         state: absent
