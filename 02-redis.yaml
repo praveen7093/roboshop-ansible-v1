@@ -17,5 +17,5 @@
     - name : disable protected mode
       lineinfile:
         path : /etc/redis/redis.conf
-        regex: '^#?protected-mode yes'
+        regexp: '^#?protected-mode yes'
         line: 'protected-mode no'
