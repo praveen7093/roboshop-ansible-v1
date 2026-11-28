@@ -1,0 +1,13 @@
+- name: configuring mysql server
+  hosts:mysql
+  become:yes
+  tasks:
+    - name: install mysql server
+      package: 
+        name: mysql
+        state: present
+    - name : start and enable mysql server
+      package :
+        name: mysql
+        state: start
+        enabled: yes
