@@ -15,15 +15,17 @@
         name: mysqld
         state: started
         enabled: yes
-    - name: install pymysql dependency
-      package:
-        name: python3-PyMySQL
-        state: present
+    # - name: install pymysql dependency
+    #   package:
+    #     name: python3-PyMySQL
+    #     state: present
 
+    # - name : setup mysql root password
+    #   community.mysql.mysql_user:
+    #     name: root
+    #     host: localhost
+    #     password: "{{ mysql_root_password }}"
+    #     check_implicit_admin: true
+    #     state: present
     - name : setup mysql root password
-      community.mysql.mysql_user:
-        name: root
-        host: localhost
-        password: "{{ mysql_root_password }}"
-        check_implicit_admin: true
-        state: present
+      command: mysql_secure_installation --set-root-pass RoboShop@1
