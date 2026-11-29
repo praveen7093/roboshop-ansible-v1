@@ -4,7 +4,7 @@
   tasks:
     - name: copying rabbitmq repo
       copy:
-         src: rabbitmq.rep
+         src: rabbitmq.repo
          dest: /etc/yum.repos.d/rabbitmq.repo
 
     - name: install rabbitmq server
