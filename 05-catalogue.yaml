@@ -36,9 +36,13 @@
       file:
         path : /app
         state: directory
-        
+
     - name: catalogue application
       get_url:
         url : https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
         dest: /tmp/catalogue.zip
     
+    - name: unzip the file
+      unarchive:
+        src: /tmp/catalogue.zip
+        dest: /app
