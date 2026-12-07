@@ -1,47 +1,51 @@
+
 - name: configuring catalogue server
   hosts: catalogue
   become: yes
   tasks:
+
     - name: disable default node js
       command: dnf module disable nodejs -y
-    
+
     - name: enable nodejs 24
       command: dnf module enable nodejs:24 -y
 
-    - name : install nodejs
-      package: 
+    - name: install nodejs
+      package:
         name: nodejs
         state: present
-    
-    - name : create roboshop system user
+
+    - name: create roboshop system user
       user:
         name: roboshop
         create_home: false
         home: /app
         system: true
-        shell: /sbin/nologin 
+        shell: /sbin/nologin
         comment: "roboshop system user"
 
-    - name: remove exisitng app directory
+    - name: remove existing app directory
       file:
         path: /app
         state: absent
-    
-    - name : rempve catalogue.zip
+
+    - name: remove catalogue.zip
       file:
         path: /tmp/catalogue.zip
         state: absent
 
     - name: create directory
       file:
-        path : /app
+        path: /app
         state: directory
+        owner: roboshop
+        group: roboshop
 
-    - name: catalogue application
+    - name: download catalogue application
       get_url:
-        url : https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
         dest: /tmp/catalogue.zip
-    
+
     - name: unzip the file
       unarchive:
         src: /tmp/catalogue.zip
@@ -66,3 +70,13 @@
       dnf:
         name: mongodb-mongosh
         state: present
+
+    - name: reload systemd
+      systemd_service:
+        daemon_reload: true
+
+    - name: start catalogue service
+      systemd_service:
+        name: catalogue
+        state: started
+        enabled: true
