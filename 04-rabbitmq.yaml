@@ -20,7 +20,7 @@
         state: started
         enabled: yes
       
-    - name : add user to rabbitmq server and give access
+    - name: add user to rabbitmq server and give access
       community.rabbitmq.rabbitmq_user:
         user: roboshop 
         password: roboshop123
