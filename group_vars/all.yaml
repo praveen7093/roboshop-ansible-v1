@@ -4,4 +4,8 @@ mongodb_host: mongodb.koladaws.store
 user_host: user.koladaws.store
 redis_host: redis.koladaws.store
 catalogue_host: catalogue.koladaws.store
+rabbitmq_host: rabbitmq.koladaws.store
+shipping_host: shipping.koladaws.store
+payment_host: payment.koladaws.store
+mysql_host: mysql.koladaws.store
 
