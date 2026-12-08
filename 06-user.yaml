@@ -1,12 +1,12 @@
 - name: configuring user configurations
-  hosts: redis
+  hosts: user
   become: yes
   tasks:
     - name: disable node js
-      module: dnf module disable nodejs -y
+      command: dnf module disable nodejs -y
 
     - name: enable node js
-      module: dnf module enable nodejs:24 -y
+      command: dnf module enable nodejs:24 -y
 
     - name: install node js 
       package: nodejs
@@ -37,6 +37,7 @@
         state: directory
         owner: roboshop
         group: roboshop
+        
     - name: download user application
       get_url:
         url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/user-v4.zip
