@@ -3,4 +3,5 @@ ansible_password: DevOps321
 mongodb_host: mongodb.koladaws.store
 user_host: user.koladaws.store
 redis_host: redis.koladaws.store
+catalogue_host: catalogue.koladaws.store
 
