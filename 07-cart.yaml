@@ -10,7 +10,7 @@
 
     - name: install node js
       package: 
-        name: node js
+        name: nodejs
         state: present
     
     - name: create roboshop system user
