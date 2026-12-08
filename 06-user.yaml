@@ -9,8 +9,9 @@
       command: dnf module enable nodejs:24 -y
 
     - name: install node js 
-      package: nodejs
-      state: present
+      package:
+        name: nodejs
+        state: present
 
     - name: create roboshop system user
       user:
@@ -37,7 +38,7 @@
         state: directory
         owner: roboshop
         group: roboshop
-        
+
     - name: download user application
       get_url:
         url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/user-v4.zip
