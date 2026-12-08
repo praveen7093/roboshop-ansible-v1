@@ -73,6 +73,7 @@
 
     - name: reload systemd
       systemd_service:
+        name: catalogue
         daemon_reload: true
 
     - name: start catalogue service
@@ -80,6 +81,7 @@
         name: catalogue
         state: started
         enabled: true
+
     - name: check whther data loaded or not
       command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
       register: product_count
