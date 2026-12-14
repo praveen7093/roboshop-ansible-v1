@@ -1,18 +1,20 @@
+```yaml
 - name: configuring cart server config
   hosts: cart
   become: yes
+
   tasks:
     - name: disable node js
-      command : dnf module disable nodejs -y
-    
+      command: dnf module disable nodejs -y
+
     - name: enable node js 24
       command: dnf module enable nodejs:24 -y
 
     - name: install node js
-      package: 
+      package:
         name: nodejs
         state: present
-    
+
     - name: create roboshop system user
       user:
         name: roboshop
@@ -31,7 +33,7 @@
       file:
         path: /tmp/cart.zip
         state: absent
-      
+
     - name: create app directory
       file:
         path: /app
@@ -41,7 +43,7 @@
 
     - name: download cart application
       get_url:
-        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip
+        url: "https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip"
         dest: /tmp/cart.zip
 
     - name: unzip the file
@@ -53,15 +55,19 @@
     - name: install dependencies
       community.general.npm:
         path: /app
-    
+
     - name: copy cart service file
       template:
         src: cart.service.j2
         dest: /etc/systemd/system/cart.service
+        owner: root
+        group: root
+        mode: '0644'
 
     - name: restart and enable cart service
-  systemd_service:
-    name: cart
-    state: restarted
-    enabled: yes
-    daemon_reload: yes
+      systemd_service:
+        name: cart
+        state: restarted
+        enabled: yes
+        daemon_reload: yes
+```
