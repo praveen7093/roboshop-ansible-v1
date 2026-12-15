@@ -116,8 +116,37 @@
     - name: check cities data is loaded or not
       command: mysql -h "{{ mysql_host }}" -u root  -p"{{ mysql_password }}" -N -B -e "SELECT COUNT(*) FROM  cities.cities;"
       register: cities_count
+      tags: 
+      - mysql
 
     - name: print cities count
       debug:
         msg : "{{ cities_count }}"
+      tags: 
+      - mysql
       
+    - name : load data into mysql
+      shell: mysql -h "{{ mysql_host }}" -uroot -pRoboShop@1 < /app/db/master-data.sql
+      when: cities_count.rc != 0 or cities_count.stdout | int = 0
+      tags: 
+      - mysql
+
+    - name : create app user
+      shell: mysql -h "{{ mysql_host }}" -uroot -pRoboShop@1 < /app/db/app-user.sql
+    tags: 
+      - mysql
+      
+    - name: copy shipping service file
+      template:
+        src: shipping.service.j2
+        dest: /etc/systemd/system/shipping.service
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: restart and enable shipping service
+      systemd_service:
+        name: shipping
+        state: restarted
+        enabled: yes
+        daemon_reload: yes
