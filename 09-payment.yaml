@@ -48,6 +48,6 @@
 
     - name: Install dependencies into the specified (virtualenv), using Python 3.13
       ansible.builtin.pip:
-      requirements: /app/requirements.txt
-      virtualenv: /app/.venv
-      virtualenv_command: python3.14 -m venv
+        requirements: /app/requirements.txt
+        virtualenv: /app/.venv
+        virtualenv_command: python3.14 -m venv
