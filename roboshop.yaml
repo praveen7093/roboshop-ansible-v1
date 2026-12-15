@@ -3,7 +3,7 @@
   connection : local
   vars:
     #ansible-playbook roboshop.yaml -e "instances=['mongodb','redis']"
-    instances : ["mongodb","redis","mysql","rabbitmq"]
+    instances : ["mongodb","redis","mysql","rabbitmq","frontend"]
     action : create
     domain_name : koladaws.store
     ami_id: ami-0055977a6e828a4f4
@@ -37,15 +37,37 @@
       loop : "{{ ec2_output.results }}"
       when: action == "create"
 
+    - name : route 53 record for frontend
+      amazon.aws.route53:
+        state: present
+        zone: "{{ domain_name }}"
+        record : "{{ item.item }}.{{ domain_name }}" # stored to front ip frontend.koladaws.store
+        type: A
+        ttl: 1
+        value: "{{ item.instances[0].public_ip_address }}"
+        overwrite : true
+      loop : "{{ ec2_output.results }}"
+      when: action == "create" and item.item == "frontend"
+
     - name : route 53 delete the record
       amazon.aws.route53:
         state: absent
         zone: "{{ domain_name }}"
-        record: " {{ item }}.{{ domain_name }} "
+        record: " {{ item }}.{{ domain_name }} " 
         ttl: 1
         type: A
       loop: "{{ instances }}"
       when: action == "delete"
+
+    - name : route 53 delete the record for frontend
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ domain_name }} " 
+        ttl: 1
+        type: A
+      loop: "{{ instances }}"
+      when: action == "delete" and item.item == "frontend"
 
     - name : delete ec2 instances
       amazon.aws.ec2_instance:
