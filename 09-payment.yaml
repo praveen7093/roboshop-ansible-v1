@@ -1,0 +1,53 @@
+- name: configuring payment instances
+  hosts: payment
+  become: yes
+  tasks:
+    - name: install python 3.14
+      dnf:
+        name: 
+        - python3.14
+        - python3.14-pip
+      state: present
+
+    - name: create roboshop system user
+      user:
+        name: roboshop
+        create_home: false
+        home: /app
+        system: true
+        shell: /sbin/nologin
+        comment: "roboshop system user"
+
+    - name: remove existing app directory
+      file:
+        path: /app
+        state: absent
+
+    - name: remove payment.zip
+      file:
+        path: /tmp/payment.zip
+        state: absent
+
+    - name: create directory
+      file:
+        path: /app
+        state: directory
+        owner: roboshop
+        group: roboshop
+
+    - name: download payment application
+      get_url:
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+        dest: /tmp/payment.zip
+
+    - name: unzip the file
+      unarchive:
+        src: /tmp/payment.zip
+        dest: /app
+        remote_src: yes
+
+    - name: Install dependencies into the specified (virtualenv), using Python 3.13
+      ansible.builtin.pip:
+      requirements: /app/requirements.txt
+      virtualenv: /app/.venv
+      virtualenv_command: python3.14 -m venv
