@@ -11,5 +11,5 @@ mysql_host: mysql.koladaws.store
 cart_host: cart.koladaws.store
 mysql_password: RoboShop@1
 shipping_db_user: shipping
-shipping_db_password: RoboShop
+shipping_db_password: RoboShop@1
 
