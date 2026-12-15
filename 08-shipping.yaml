@@ -89,13 +89,24 @@
       debug:
         var: mvn_version.stdout_lines
 
-    - name: install dependencies
-      command: mvn clean package
-      args:
-        chdir: /app
+    # - name: install dependencies
+    #   command: mvn clean package
+    #   args:
+    #     chdir: /app
       # environment:
       #   JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
       #   MAVEN_OPTS: "-Djdk.tls.namedGroups=x25519,secp256r1"
+
+    - name: install dependencies
+      command: >
+        mvn
+        -Dmaven.compiler.fork=true
+        -Dmaven.compiler.executable={{ java25.stdout | dirname }}/javac
+        clean package
+      args:
+        chdir: /app
+      environment:
+        JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
 
     -  name: move shipping .jar file
        command: mv target/shipping.jar shipping.jar
