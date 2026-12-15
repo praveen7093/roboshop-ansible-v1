@@ -127,13 +127,13 @@
       - mysql
       
     - name : load data into mysql
-      shell: mysql -h "{{ mysql_host }}" -uroot -pRoboShop@1 < /app/db/master-data.sql
+      shell: mysql -h "{{ mysql_host }}" -uroot -p{{ mysql_password }} < /app/db/master-data.sql
       when: cities_count.rc != 0 or cities_count.stdout | int == 0
       tags: 
       - mysql
 
     - name : create app user
-      shell: mysql -h "{{ mysql_host }}" -uroot -pRoboShop@1 < /app/db/app-user.sql
+      shell: mysql -h "{{ mysql_host }}" -uroot -p{{ mysql_password }} < /app/db/app-user.sql
       tags: 
         - mysql
 
