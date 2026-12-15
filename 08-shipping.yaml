@@ -75,6 +75,19 @@
     - name: print mvn version without JAVA_HOME
       debug:
         msg: mvn_default
+    
+    - name: check java version used by maven
+      command: mvn --version
+      args:
+        chdir: /app
+      environment:
+        JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
+        PATH: "{{ java25.stdout | dirname | dirname }}/bin:{{ ansible_env.PATH }}"
+      register: mvn_version
+
+    - name: print maven version
+      debug:
+        var: mvn_version.stdout_lines
 
     - name: install dependencies
       command: mvn clean package
