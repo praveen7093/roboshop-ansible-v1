@@ -41,7 +41,7 @@
       amazon.aws.route53:
         state: present
         zone: "{{ domain_name }}"
-        record : "{{ item.item }}.{{ domain_name }}" # stored to front ip frontend.koladaws.store
+        record : "{{ domain_name }}" # stored to front ip frontend.koladaws.store
         type: A
         ttl: 1
         value: "{{ item.instances[0].public_ip_address }}"
@@ -49,7 +49,7 @@
       loop : "{{ ec2_output.results }}"
       when: action == "create" and item.item == "frontend"
 
-    - name : route 53 delete the record
+    - name : delete route 53
       amazon.aws.route53:
         state: absent
         zone: "{{ domain_name }}"
