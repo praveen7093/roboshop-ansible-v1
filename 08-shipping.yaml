@@ -64,11 +64,21 @@
         src: /tmp/shipping.zip
         dest: /app
         remote_src: yes
+    
+    - name : mvn version without JAVA_HOME
+      command: mvn --version
+      args:
+        chdir: /app
+      register: mvn_default
+
+    - name: print mvn version without JAVA_HOME
+      debug:
+        msg: mvn_default
 
     - name: install dependencies
       command: mvn clean package
       args:
         chdir: /app
-      environment:
-        JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
-        MAVEN_OPTS: "-Djdk.tls.namedGroups=x25519,secp256r1"
+      # environment:
+      #   JAVA_HOME: "{{ java25.stdout | dirname | dirname }}"
+      #   MAVEN_OPTS: "-Djdk.tls.namedGroups=x25519,secp256r1"
