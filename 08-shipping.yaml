@@ -133,9 +133,9 @@
 
     - name : create app user
       shell: mysql -h "{{ mysql_host }}" -uroot -pRoboShop@1 < /app/db/app-user.sql
-    tags: 
-      - mysql
-      
+      tags: 
+        - mysql
+
     - name: copy shipping service file
       template:
         src: shipping.service.j2
