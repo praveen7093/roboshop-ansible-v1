@@ -24,12 +24,12 @@
       recurse: true
     register: dir_contents
  
-- name: print dir_content
-  debug:
-    msg : "{{ dir_contents }}"
+  - name: print dir_content
+    debug:
+      msg : "{{ dir_contents }}"
 
-- name: Remove the found contents
-  ansible.builtin.file:
-    path: "{{ item.path }}"
+  - name: Remove the found contents
+    ansible.builtin.file:
+     path: "{{ item.path }}"
     state: absent
-  loop: "{{ dir_contents.files }}"
+    loop: "{{ dir_contents.files }}"
