@@ -17,12 +17,12 @@
       enabled: yes
   
   - name: Find all files and subdirectories inside the target folder
-  ansible.builtin.find:
-    paths: /usr/share/nginx/html/
-    file_type: any
-    hidden: true
-    recurse: true
-  register: dir_contents
+    ansible.builtin.find:
+      paths: /usr/share/nginx/html/
+      file_type: any
+      hidden: true
+      recurse: true
+    register: dir_contents
  
 - name: print dir_content
   debug:
