@@ -35,3 +35,24 @@
         path: "{{ item.path }}"
         state: absent
       loop: "{{ dir_contents.files }}"
+
+    - name: download frontend application
+      get_url:
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
+        dest: /tmp/frontend.zip
+
+    - name: unzip the file
+      unarchive:
+        src: /tmp/payment.zip
+        dest: /usr/share/nginx/html/
+        remote_src: yes
+
+    - name : copy roboshop config
+      template:
+        src: roboshop.config.j2
+        dest: vim /etc/nginx/default.d/roboshop.config
+
+    - name: restart nginx
+      service: 
+        name: nginx
+        state: restarted
