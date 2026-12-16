@@ -41,7 +41,7 @@
         url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
         dest: /tmp/frontend.zip
 
-    - name: unzip the file
+    - name: unzip frontrnf
       unarchive:
         src: /tmp/frontend.zip
         dest: /usr/share/nginx/html/
@@ -49,7 +49,7 @@
 
     - name : copy roboshop config
       template:
-        src: roboshop.config.j2
+        src: roboshop.conf.j2
         dest: vim /etc/nginx/default.d/roboshop.config
 
     - name: restart nginx
