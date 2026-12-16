@@ -41,7 +41,7 @@
         url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
         dest: /tmp/frontend.zip
 
-    - name: unzip frontrnf
+    - name: unzip frontend
       unarchive:
         src: /tmp/frontend.zip
         dest: /usr/share/nginx/html/
