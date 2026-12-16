@@ -43,7 +43,7 @@
 
     - name: unzip the file
       unarchive:
-        src: /tmp/payment.zip
+        src: /tmp/frontend.zip
         dest: /usr/share/nginx/html/
         remote_src: yes
 
