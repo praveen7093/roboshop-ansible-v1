@@ -50,7 +50,7 @@
     - name : copy roboshop config
       template:
         src: roboshop.conf.j2
-        dest: vim /etc/nginx/default.d/roboshop.config
+        dest: /etc/nginx/default.d/roboshop.config
 
     - name: restart nginx
       service: 
